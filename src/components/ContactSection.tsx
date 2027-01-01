@@ -162,18 +162,18 @@ export function ContactSection({ placeInfo }: ContactSectionProps) {
                 </div>
               </div>
 
-              {/* Instagram */}
-              <div className="flex gap-4 py-6">
-                <Instagram
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#9E7F55]"
-                  aria-hidden="true"
-                />
-                <div>
-                  <dt className="text-[11px] font-medium tracking-[0.16em] text-[#62554D] uppercase">
-                    Instagram
-                  </dt>
-                  <dd className="mt-1.5 text-sm text-[#433833]">
-                    {BUSINESS_CONFIG.links.instagramUrl ? (
+              {/* Instagram (shown when verified URL is configured) */}
+              {BUSINESS_CONFIG.links.instagramUrl && (
+                <div className="flex gap-4 py-6">
+                  <Instagram
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#9E7F55]"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <dt className="text-[11px] font-medium tracking-[0.16em] text-[#62554D] uppercase">
+                      Instagram
+                    </dt>
+                    <dd className="mt-1.5 text-sm text-[#433833]">
                       <a
                         href={BUSINESS_CONFIG.links.instagramUrl}
                         target="_blank"
@@ -182,17 +182,10 @@ export function ContactSection({ placeInfo }: ContactSectionProps) {
                       >
                         {BUSINESS_CONFIG.links.instagramHandle || 'Follow Desi Dhaage'}
                       </a>
-                    ) : (
-                      <span className="text-[#62554D]">
-                        Editable link — add verified Instagram handle in{' '}
-                        <code className="text-xs text-[#29221F]">
-                          src/config/business.ts
-                        </code>
-                      </span>
-                    )}
-                  </dd>
+                    </dd>
+                  </div>
                 </div>
-              </div>
+              )}
             </dl>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

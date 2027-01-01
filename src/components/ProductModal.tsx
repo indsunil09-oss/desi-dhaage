@@ -1,27 +1,15 @@
 import { useEffect, useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
-import type { GooglePlacePhotoItem } from '../hooks/useGoogleMapsPhotos';
 import type { ProductItem } from '../types';
 import { buildProductEnquiryUrl } from '../utils/whatsapp';
 import { MediaPlate } from './MediaPlate';
 
 interface ProductModalProps {
   product: ProductItem | null;
-  previewUrl?: string;
-  googlePhoto?: GooglePlacePhotoItem;
   onClose: () => void;
-  onUploadFile?: (slotId: string, file: File) => void;
-  onClearPreview?: (slotId: string) => void;
 }
 
-export function ProductModal({
-  product,
-  previewUrl,
-  googlePhoto,
-  onClose,
-  onUploadFile,
-  onClearPreview,
-}: ProductModalProps) {
+export function ProductModal({ product, onClose }: ProductModalProps) {
   const [selectedSize, setSelectedSize] = useState<string>('');
   const [selectedColour, setSelectedColour] = useState<string>('');
 
@@ -77,19 +65,9 @@ export function ProductModal({
 
         <div className="md:col-span-6">
           <MediaPlate
-            slotId={product.slotId}
             src={product.imagePath}
-            previewUrl={previewUrl}
-            googlePhotoUrl={googlePhoto?.uri}
-            attributions={googlePhoto?.attributions}
             alt={product.imageAlt}
-            plateLabel={product.isDemo ? 'Sample Entry' : product.code}
-            aspectLabel="3:4"
-            title={product.name}
-            filename={`${product.slotId}.jpg`}
-            onUploadFile={onUploadFile}
-            onClearPreview={onClearPreview}
-            className="aspect-[3/4] h-full w-full"
+            className="aspect-[4/4.5] h-full w-full"
           />
         </div>
 
@@ -109,21 +87,14 @@ export function ProductModal({
               {product.priceLabel}
             </p>
 
-            {product.isDemo && (
-              <p className="mt-3 border-t border-b border-[#D8C9B8] py-2.5 text-xs leading-relaxed text-[#62554D]">
-                Demonstration entry. Replace with verified garment details, live
-                stock, and pricing supplied by Desi Dhaage.
-              </p>
-            )}
-
             <p className="mt-5 text-sm leading-[1.75] text-[#433833]">
               {product.description}
             </p>
 
-            {/* Size Selection */}
+            {/* Size / Cut Selection */}
             <div className="mt-7">
               <p className="text-[11px] font-medium tracking-[0.14em] text-[#62554D] uppercase">
-                Preferred Size
+                Format / Length
               </p>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {product.sizes.map((size) => {
@@ -133,7 +104,7 @@ export function ProductModal({
                       key={size}
                       type="button"
                       onClick={() => setSelectedSize(size)}
-                      className={`min-h-[40px] min-w-[46px] border px-3 text-xs font-medium transition-colors ${
+                      className={`min-h-[40px] border px-3.5 text-xs font-medium transition-colors ${
                         active
                           ? 'border-[#29221F] bg-[#29221F] text-[#F7F3EC]'
                           : 'border-[#D8C9B8] bg-[#FFFFFF] text-[#29221F] hover:border-[#29221F]'
@@ -184,7 +155,7 @@ export function ProductModal({
               <span>Enquire on WhatsApp</span>
             </a>
             <p className="mt-2.5 text-center text-[11px] text-[#62554D]">
-              Opens WhatsApp with your selected size & colour pre-filled.
+              Opens WhatsApp with your selected format & colour pre-filled.
             </p>
           </div>
         </div>

@@ -1,27 +1,15 @@
 import { ArrowRight } from 'lucide-react';
 import { COLLECTIONS } from '../data/collections';
-import type { GooglePlacePhotoItem } from '../hooks/useGoogleMapsPhotos';
-import type { LocalPhotoEntry } from '../hooks/useLocalPhotos';
 import { MediaPlate } from './MediaPlate';
 
 interface CollectionsSectionProps {
   activeCategory: string;
   onSelectCategory: (slug: string, shouldScroll?: boolean) => void;
-  previews: Record<string, LocalPhotoEntry>;
-  googlePhotosBySlot: Record<string, GooglePlacePhotoItem>;
-  isLoadingGoogle?: boolean;
-  onUploadFile?: (slotId: string, file: File) => void;
-  onClearPreview?: (slotId: string) => void;
 }
 
 export function CollectionsSection({
   activeCategory,
   onSelectCategory,
-  previews,
-  googlePhotosBySlot,
-  isLoadingGoogle,
-  onUploadFile,
-  onClearPreview,
 }: CollectionsSectionProps) {
   return (
     <section
@@ -36,14 +24,13 @@ export function CollectionsSection({
               Collections
             </p>
             <h2 className="font-editorial text-balance mt-3 text-[clamp(2rem,3.6vw,3.1rem)] font-normal leading-[1.1] text-[#29221F]">
-              Curated Wardrobe Categories
+              Curated Weaves & Fabrics
             </h2>
           </div>
 
           <p className="max-w-[44ch] text-sm leading-relaxed text-[#62554D]">
-            Explore core categories currently noted for Desi Dhaage. Categories
-            and photographs are cleanly structured so the boutique can edit or
-            reorder them anytime.
+            Explore authentic handloom sarees, zari weaves, ikat drapes, and
+            artisan block-printed textiles from Desi Dhaage, Kota.
           </p>
         </div>
 
@@ -92,7 +79,6 @@ export function CollectionsSection({
           {COLLECTIONS.map((collection, idx) => {
             const isHighlighted =
               activeCategory === 'all' || activeCategory === collection.slug;
-            const gPhoto = googlePhotosBySlot[collection.slotId];
             return (
               <article
                 key={collection.id}
@@ -101,21 +87,10 @@ export function CollectionsSection({
                 }`}
               >
                 <MediaPlate
-                  slotId={collection.slotId}
                   src={collection.imagePath}
-                  previewUrl={previews[collection.slotId]?.url}
-                  googlePhotoUrl={gPhoto?.uri}
-                  attributions={gPhoto?.attributions}
-                  isLoadingGoogle={isLoadingGoogle}
                   alt={collection.imageAlt}
-                  plateLabel={`Collection ${String(idx + 1).padStart(2, '0')}`}
-                  aspectLabel="3:4"
-                  title={collection.title}
-                  filename={`${collection.slotId}.jpg`}
-                  onUploadFile={onUploadFile}
-                  onClearPreview={onClearPreview}
                   onClick={() => onSelectCategory(collection.slug, true)}
-                  className="aspect-[3/4] w-full"
+                  className="aspect-[4/4.5] w-full"
                 />
 
                 <div className="mt-5 flex flex-1 flex-col">

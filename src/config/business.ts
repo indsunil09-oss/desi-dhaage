@@ -1,13 +1,13 @@
 /**
  * Central Boutique Configuration — Desi Dhaage (Kota, Rajasthan)
  *
- * Verified details sourced from Desi Dhaage's public listing (desidhaage.co).
- * Update any field here to refresh the entire website before deploying to Netlify.
+ * Verified details sourced from Desi Dhaage's public storefront signage,
+ * official listing (desidhaage.co), and boutique photographs uploaded by the owner.
  */
 
 export const BUSINESS_CONFIG = {
   brandName: 'Desi Dhaage',
-  tagline: 'Where Tradition Meets Contemporary Style',
+  tagline: 'Authentic Handcrafted Sarees and Fabrics from Artisans across India',
   city: 'Kota, Rajasthan',
   neighbourhood: 'Talwandi',
   founder: 'Anshika Goyal',
@@ -19,74 +19,58 @@ export const BUSINESS_CONFIG = {
     country: 'India',
     fullAddress:
       'C-359, Swami Dayanand Saraswati Road, Sector - C, Talwandi, Kota, Rajasthan 324005',
-    /** Verified phone & WhatsApp number from desidhaage.co */
     phoneDisplay: '+91 82096 91911',
     phoneHref: 'tel:+918209691911',
     whatsappNumber: '918209691911',
     email: 'Desidhaage.co@gmail.com',
-    hours: [
-      { days: 'Monday – Sunday', time: '9:00 AM – 7:00 PM IST' },
-    ],
+    hours: [{ days: 'Monday – Sunday', time: '9:00 AM – 7:00 PM IST' }],
   },
 
   links: {
-    /**
-     * Replace with the exact official Desi Dhaage Google Maps share link
-     * once confirmed by the boutique owner.
-     */
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Desi+Dhaage+C-359+Swami+Dayanand+Saraswati+Road+Sector+C+Talwandi+Kota+Rajasthan+324005',
-    /**
-     * Set to true once the official Google Maps listing URL above is inserted.
-     */
-    hasVerifiedMapsListingLink: false,
-    /**
-     * Paste the official Instagram profile URL when confirmed (e.g. https://instagram.com/handle).
-     * Leave empty to avoid linking to an unverified profile.
-     */
     instagramUrl: '',
     instagramHandle: '',
   },
 
   /**
-   * Controls whether the subtle owner-facing "Photo Slots" checklist trigger
-   * appears in the footer/empty frames so real Google Maps photos can be
-   * previewed right inside the browser before building for Netlify.
+   * Real boutique photographs are embedded locally in /public/images/google-maps/
+   * and committed directly to GitHub so every visitor sees them immediately.
    */
-  enableOwnerPhotoPreview: true,
+  enableOwnerPhotoPreview: false,
 
   about: {
-    lead: 'Contemporary womenswear rooted in Kota, Rajasthan.',
+    lead: 'Handcrafted sarees and artisan fabrics in the heart of Kota.',
     paragraphs: [
-      'Based in Talwandi, Kota, Desi Dhaage brings together traditional Indian textiles—including regional favourites like Kota Doria and hand-block inspired prints—with relaxed, contemporary silhouettes made for everyday wear and festive occasions.',
-      'Founded by Anshika Goyal, the boutique focuses on approachable, small-batch collections spanning kurtis, co-ord sets, dresses, shirts, and classic Indian sets. Every piece can be previewed in person at the Talwandi store or enquired about directly on WhatsApp.',
+      'As stated on our Talwandi storefront, Desi Dhaage brings together authentic handcrafted sarees and fabrics from artisans across India—spanning woven handlooms, zari-border silks, ikat drapes, and block-printed textiles.',
+      'Founded by Anshika Goyal, the two-level showroom in Sector - C, Talwandi offers relaxed browsing alongside direct WhatsApp enquiries for colours, drapes, and current availability.',
     ],
   },
 
   whyChoose: [
     {
       index: '01',
-      title: 'Local Talwandi Boutique',
+      title: 'Handcrafted Across India',
       description:
-        'Visit Desi Dhaage in person at Sector - C, Talwandi, Kota—open seven days a week from 9:00 AM to 7:00 PM for relaxed browsing and fittings.',
+        'A curated boutique showcase dedicated to authentic handcrafted sarees and artisan-woven fabrics displayed in Talwandi, Kota.',
     },
     {
       index: '02',
-      title: 'Direct WhatsApp Enquiries',
+      title: 'Two-Level Kota Showroom',
       description:
-        'Check size availability, colour options, or pricing straight with the boutique team on WhatsApp before visiting or reserving a piece.',
+        'Open Monday to Sunday from 9:00 AM to 7:00 PM IST for unhurried browsing across wooden display tables and full-height racks.',
     },
     {
       index: '03',
-      title: 'Regional & Everyday Range',
+      title: 'Personal WhatsApp Styling',
       description:
-        'A curated mix of Kota Doria selections, kurtis, co-ord sets, dresses, shirts, and ethnic sets tailored for warm Rajasthani weather and daily comfort.',
+        'Message the boutique team directly on WhatsApp to confirm colours, blouse pairings, draping notes, or piece availability before visiting.',
     },
     {
       index: '04',
-      title: 'Transparent, Small-Batch Focus',
+      title: 'Small-Batch Curation',
       description:
-        'As an independent Kota boutique, collections are refreshed thoughtfully in limited runs rather than mass-market warehouse cycles.',
+        'Thoughtfully stocked shelves of handloom sarees, ikat weaves, and block-printed yardage rather than mass-market warehouse cycles.',
     },
   ],
 } as const;

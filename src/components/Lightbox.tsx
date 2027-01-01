@@ -1,30 +1,20 @@
 import { useEffect } from 'react';
-import { ChevronLeft, ChevronRight, ExternalLink, X } from 'lucide-react';
-import type { GooglePlacePhotoItem } from '../hooks/useGoogleMapsPhotos';
-import type { LocalPhotoEntry } from '../hooks/useLocalPhotos';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { GalleryPlate } from '../types';
 import { MediaPlate } from './MediaPlate';
 
 interface LightboxProps {
   plates: GalleryPlate[];
   activePlate: GalleryPlate | null;
-  previews: Record<string, LocalPhotoEntry>;
-  googlePhotosBySlot: Record<string, GooglePlacePhotoItem>;
   onSelectPlate: (plate: GalleryPlate) => void;
   onClose: () => void;
-  onUploadFile?: (slotId: string, file: File) => void;
-  onClearPreview?: (slotId: string) => void;
 }
 
 export function Lightbox({
   plates,
   activePlate,
-  previews,
-  googlePhotosBySlot,
   onSelectPlate,
   onClose,
-  onUploadFile,
-  onClearPreview,
 }: LightboxProps) {
   const currentIndex = activePlate
     ? plates.findIndex((p) => p.id === activePlate.id)
@@ -58,8 +48,6 @@ export function Lightbox({
   });
 
   if (!activePlate) return null;
-
-  const activeGooglePhoto = googlePhotosBySlot[activePlate.slotId];
 
   return (
     <div
@@ -103,23 +91,20 @@ export function Lightbox({
         </button>
 
         <MediaPlate
-          slotId={activePlate.slotId}
           src={activePlate.imagePath}
-          previewUrl={previews[activePlate.slotId]?.url}
-          googlePhotoUrl={activeGooglePhoto?.uri}
-          attributions={activeGooglePhoto?.attributions}
           alt={activePlate.imageAlt}
-          plateLabel={activePlate.plateNumber}
-          aspectLabel={activePlate.aspect === 'landscape' ? '4:3' : '3:4'}
-          title={activePlate.title}
-          filename={`${activePlate.slotId}.jpg`}
           dark
-          onUploadFile={onUploadFile}
-          onClearPreview={onClearPreview}
+          objectPosition={
+            activePlate.slotId === 'gallery-corner' ||
+            activePlate.slotId === 'gallery-community' ||
+            activePlate.slotId === 'gallery-table'
+              ? 'top'
+              : 'center'
+          }
           className={
             activePlate.aspect === 'landscape'
-              ? 'aspect-[4/3] w-full max-w-3xl max-h-[65vh]'
-              : 'aspect-[3/4] h-full max-h-[65vh] w-full max-w-md'
+              ? 'aspect-[4/3] w-full max-w-3xl max-h-[68vh]'
+              : 'aspect-[3/4] h-full max-h-[68vh] w-full max-w-md'
           }
         />
 
@@ -169,22 +154,9 @@ export function Lightbox({
           </button>
         </div>
 
-        <div className="hidden items-center gap-4 text-xs tabular-nums text-[#D8C9B8]/75 sm:flex">
-          {activeGooglePhoto?.googleMapsURI && (
-            <a
-              href={activeGooglePhoto.googleMapsURI}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[#C5A77D] underline underline-offset-4 hover:text-[#F7F3EC]"
-            >
-              <span>View on Google Maps</span>
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-            </a>
-          )}
-          <span>
-            {currentIndex + 1} / {plates.length} · Desi Dhaage Google Maps Listing
-          </span>
-        </div>
+        <span className="hidden text-xs tabular-nums text-[#D8C9B8]/75 sm:block">
+          {currentIndex + 1} / {plates.length} · Desi Dhaage, Kota
+        </span>
       </div>
     </div>
   );

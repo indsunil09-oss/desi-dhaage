@@ -1,47 +1,19 @@
 import { MapPin } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../config/business';
-import type { GooglePlacePhotoItem } from '../hooks/useGoogleMapsPhotos';
 import { MediaPlate } from './MediaPlate';
 
-interface AboutSectionProps {
-  previewUrl?: string;
-  googlePhoto?: GooglePlacePhotoItem;
-  isLoadingGoogle?: boolean;
-  googleMapsUrl?: string;
-  onUploadFile?: (slotId: string, file: File) => void;
-  onClearPreview?: (slotId: string) => void;
-}
-
-export function AboutSection({
-  previewUrl,
-  googlePhoto,
-  isLoadingGoogle,
-  googleMapsUrl,
-  onUploadFile,
-  onClearPreview,
-}: AboutSectionProps) {
+export function AboutSection() {
   return (
     <section
       id="about"
       className="scroll-mt-20 border-b border-[#D8C9B8] bg-[#FFFFFF] py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
-        {/* Boutique Interior Photograph Plate */}
+        {/* Boutique Evening Storefront Photograph */}
         <div className="order-2 lg:order-1 lg:col-span-5">
           <MediaPlate
-            slotId="boutique-interior"
             src="/images/google-maps/boutique-interior.jpg"
-            previewUrl={previewUrl}
-            googlePhotoUrl={googlePhoto?.uri}
-            attributions={googlePhoto?.attributions}
-            isLoadingGoogle={isLoadingGoogle}
-            alt="Desi Dhaage boutique interior in Talwandi, Kota, Rajasthan"
-            plateLabel="Atelier Plate"
-            aspectLabel="4:5"
-            title="Boutique Interior View"
-            filename="boutique-interior.jpg"
-            onUploadFile={onUploadFile}
-            onClearPreview={onClearPreview}
+            alt="Desi Dhaage boutique evening storefront in Talwandi, Kota, Rajasthan"
             className="aspect-[4/5] w-full"
           />
         </div>
@@ -85,7 +57,7 @@ export function AboutSection({
 
           <div className="mt-8">
             <a
-              href={googleMapsUrl || BUSINESS_CONFIG.links.googleMapsUrl}
+              href={BUSINESS_CONFIG.links.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[42px] items-center gap-2 text-[12px] font-medium tracking-[0.14em] text-[#29221F] uppercase underline decoration-[#C5A77D] underline-offset-[6px] transition-colors hover:text-[#9E7F55]"

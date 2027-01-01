@@ -2,19 +2,7 @@ import { Instagram, MapPin, MessageCircle } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../config/business';
 import { buildGeneralEnquiryUrl } from '../utils/whatsapp';
 
-interface FooterProps {
-  onOpenChecklist: () => void;
-  previewCount: number;
-  googlePhotoCount: number;
-  googleMapsUrl?: string;
-}
-
-export function Footer({
-  onOpenChecklist,
-  previewCount,
-  googlePhotoCount,
-  googleMapsUrl,
-}: FooterProps) {
+export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -30,8 +18,8 @@ export function Footer({
               {BUSINESS_CONFIG.brandName}
             </a>
             <p className="mt-3 max-w-[38ch] text-sm leading-relaxed text-[#D8C9B8]/85">
-              {BUSINESS_CONFIG.tagline}. Contemporary Indian womenswear boutique
-              located in {BUSINESS_CONFIG.neighbourhood}, {BUSINESS_CONFIG.city}.
+              {BUSINESS_CONFIG.tagline}. Visit our boutique in{' '}
+              {BUSINESS_CONFIG.neighbourhood}, {BUSINESS_CONFIG.city}.
             </p>
           </div>
 
@@ -87,7 +75,7 @@ export function Footer({
 
             <div className="mt-5 flex flex-wrap items-center gap-5 text-xs font-medium tracking-[0.1em] uppercase">
               <a
-                href={googleMapsUrl || BUSINESS_CONFIG.links.googleMapsUrl}
+                href={BUSINESS_CONFIG.links.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-[#F7F3EC] transition-colors hover:text-[#C5A77D]"
@@ -124,21 +112,7 @@ export function Footer({
           <p>
             © {currentYear} {BUSINESS_CONFIG.brandName}. {BUSINESS_CONFIG.city}.
           </p>
-
-          {BUSINESS_CONFIG.enableOwnerPhotoPreview && (
-            <button
-              type="button"
-              onClick={onOpenChecklist}
-              className="underline decoration-[#C5A77D]/60 underline-offset-4 transition-colors hover:text-[#F7F3EC]"
-            >
-              Google Maps photo checklist
-              {googlePhotoCount > 0
-                ? ` (${googlePhotoCount} live)`
-                : previewCount > 0
-                  ? ` (${previewCount} previewed)`
-                  : ''}
-            </button>
-          )}
+          <p>{BUSINESS_CONFIG.contact.addressLine2}, {BUSINESS_CONFIG.contact.cityStatePin}</p>
         </div>
       </div>
     </footer>

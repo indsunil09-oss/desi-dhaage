@@ -1,26 +1,12 @@
 import { useState } from 'react';
-import { Expand, ExternalLink, RefreshCw } from 'lucide-react';
+import { Expand, ExternalLink } from 'lucide-react';
+import { BUSINESS_CONFIG } from '../config/business';
 import { GALLERY_PLATES } from '../data/gallery';
-import type {
-  GooglePlacePhotoItem,
-  UseGoogleMapsPhotosResult,
-} from '../hooks/useGoogleMapsPhotos';
-import type { LocalPhotoEntry } from '../hooks/useLocalPhotos';
 import type { GalleryPlate } from '../types';
 import { MediaPlate } from './MediaPlate';
 
 interface GallerySectionProps {
   onOpenLightbox: (plate: GalleryPlate) => void;
-  onOpenChecklist: () => void;
-  previews: Record<string, LocalPhotoEntry>;
-  googlePhotosBySlot: Record<string, GooglePlacePhotoItem>;
-  googleStatus: UseGoogleMapsPhotosResult['status'];
-  googlePhotoCount: number;
-  googleMapsUrl?: string;
-  googleErrorMessage?: string | null;
-  onRetryGoogle?: () => void;
-  onUploadFile?: (slotId: string, file: File) => void;
-  onClearPreview?: (slotId: string) => void;
 }
 
 const SUBJECT_FILTERS: Array<'All' | GalleryPlate['subject']> = [
@@ -31,19 +17,7 @@ const SUBJECT_FILTERS: Array<'All' | GalleryPlate['subject']> = [
   'Collection',
 ];
 
-export function GallerySection({
-  onOpenLightbox,
-  onOpenChecklist,
-  previews,
-  googlePhotosBySlot,
-  googleStatus,
-  googlePhotoCount,
-  googleMapsUrl,
-  googleErrorMessage,
-  onRetryGoogle,
-  onUploadFile,
-  onClearPreview,
-}: GallerySectionProps) {
+export function GallerySection({ onOpenLightbox }: GallerySectionProps) {
   const [filter, setFilter] = useState<'All' | GalleryPlate['subject']>('All');
 
   const visiblePlates =
@@ -70,47 +44,19 @@ export function GallerySection({
 
           <div className="flex flex-col gap-2 lg:items-end">
             <p className="max-w-[46ch] text-sm leading-relaxed text-[#62554D] lg:text-right">
-              {googleStatus === 'loaded' && googlePhotoCount > 0
-                ? `Displaying ${googlePhotoCount} live photograph${googlePhotoCount === 1 ? '' : 's'} fetched directly from Desi Dhaage’s Google Maps listing.`
-                : googleStatus === 'loading'
-                  ? 'Fetching live photographs from Desi Dhaage’s Google Maps listing…'
-                  : googleStatus === 'error'
-                    ? googleErrorMessage || 'Could not load Google Maps photographs right now.'
-                    : 'Reserved exclusively for verified photographs from Desi Dhaage’s official Google Maps listing.'}
+              Real photographs of Desi Dhaage’s storefront, two-level interior,
+              handloom shelving, and community previews in Kota.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4">
-              {googleStatus === 'error' && onRetryGoogle && (
-                <button
-                  type="button"
-                  onClick={onRetryGoogle}
-                  className="inline-flex items-center gap-1.5 text-[12px] font-medium tracking-[0.1em] text-[#29221F] uppercase underline decoration-[#C5A77D] underline-offset-4 hover:text-[#9E7F55]"
-                >
-                  <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Retry</span>
-                </button>
-              )}
-
-              {googleMapsUrl && (
-                <a
-                  href={googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[12px] font-medium tracking-[0.1em] text-[#29221F] uppercase underline decoration-[#C5A77D] underline-offset-4 hover:text-[#9E7F55]"
-                >
-                  <span>View on Google Maps</span>
-                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                </a>
-              )}
-
-              <button
-                type="button"
-                onClick={onOpenChecklist}
-                className="w-fit text-[12px] font-medium tracking-[0.1em] text-[#29221F] uppercase underline decoration-[#C5A77D] underline-offset-4 transition-colors hover:text-[#9E7F55]"
-              >
-                Photo checklist
-              </button>
-            </div>
+            <a
+              href={BUSINESS_CONFIG.links.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[12px] font-medium tracking-[0.1em] text-[#29221F] uppercase underline decoration-[#C5A77D] underline-offset-4 hover:text-[#9E7F55]"
+            >
+              <span>View on Google Maps</span>
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
           </div>
         </div>
 
@@ -138,42 +84,32 @@ export function GallerySection({
           ))}
         </div>
 
-        {/* Asymmetrical Editorial Gallery Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-12">
-          {visiblePlates.map((plate, index) => {
-            const gPhoto = googlePhotosBySlot[plate.slotId];
+        {/* Asymmetrical Editorial Gallery Grid matched to each photo's natural aspect */}
+        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-12">
+          {visiblePlates.map((plate) => {
+            const isPortrait = plate.aspect === 'portrait';
             const spanClass =
               filter === 'All'
-                ? index % 4 === 0 || index % 4 === 3
-                  ? 'md:col-span-7'
-                  : 'md:col-span-5'
+                ? isPortrait
+                  ? 'md:col-span-5'
+                  : 'md:col-span-7'
                 : 'md:col-span-6';
 
-            const aspectClass =
-              filter === 'All'
-                ? index % 4 === 0 || index % 4 === 3
-                  ? 'aspect-[4/3]'
-                  : 'aspect-[4/3] md:aspect-[4/4.3]'
-                : plate.aspect === 'landscape'
-                  ? 'aspect-[4/3]'
-                  : 'aspect-[4/4.3]';
+            const aspectClass = isPortrait
+              ? 'aspect-[3/4] md:aspect-[4/5]'
+              : 'aspect-[4/3]';
+
+            const isPeopleShot =
+              plate.slotId === 'gallery-corner' ||
+              plate.slotId === 'gallery-community' ||
+              plate.slotId === 'gallery-table';
 
             return (
               <figure key={plate.id} className={`flex flex-col ${spanClass}`}>
                 <MediaPlate
-                  slotId={plate.slotId}
                   src={plate.imagePath}
-                  previewUrl={previews[plate.slotId]?.url}
-                  googlePhotoUrl={gPhoto?.uri}
-                  attributions={gPhoto?.attributions}
-                  isLoadingGoogle={googleStatus === 'loading'}
                   alt={plate.imageAlt}
-                  plateLabel={plate.plateNumber}
-                  aspectLabel={plate.aspect === 'landscape' ? '4:3' : '3:4'}
-                  title={plate.title}
-                  filename={`${plate.slotId}.jpg`}
-                  onUploadFile={onUploadFile}
-                  onClearPreview={onClearPreview}
+                  objectPosition={isPeopleShot ? 'top' : 'center'}
                   onClick={() => onOpenLightbox(plate)}
                   className={`${aspectClass} w-full`}
                 />
