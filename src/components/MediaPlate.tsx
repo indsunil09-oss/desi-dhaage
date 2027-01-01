@@ -19,11 +19,27 @@ export function MediaPlate({
   objectPosition = 'center',
   onClick,
 }: MediaPlateProps) {
+  const [retries, setRetries] = useState(0);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
+    setRetries(0);
     setFailed(false);
   }, [src]);
+
+  const activeSrc =
+    retries === 0
+      ? src
+      : `${src}${src.includes('?') ? '&' : '?'}retry=${retries}`;
+
+  const handleError = () => {
+    // Retry once on transient network hiccups before showing fallback text
+    if (retries < 1 && !src.startsWith('data:')) {
+      window.setTimeout(() => setRetries((n) => n + 1), 250);
+      return;
+    }
+    setFailed(true);
+  };
 
   return (
     <div
@@ -49,12 +65,12 @@ export function MediaPlate({
     >
       {!failed ? (
         <img
-          src={src}
+          src={activeSrc}
           alt={alt}
-          loading={eager ? 'eager' : 'lazy'}
+          loading="eager"
           decoding={eager ? 'sync' : 'async'}
           fetchPriority={eager ? 'high' : 'auto'}
-          onError={() => setFailed(true)}
+          onError={handleError}
           className={`absolute inset-0 h-full w-full object-cover opacity-100 ${
             objectPosition === 'top' ? 'object-top' : 'object-center'
           } transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]`}

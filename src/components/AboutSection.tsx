@@ -1,4 +1,5 @@
 import { MapPin } from 'lucide-react';
+import { BOUTIQUE_IMAGES } from '../assets/boutique';
 import { BUSINESS_CONFIG } from '../config/business';
 import { MediaPlate } from './MediaPlate';
 
@@ -12,8 +13,9 @@ export function AboutSection() {
         {/* Boutique Evening Storefront Photograph */}
         <div className="order-2 lg:order-1 lg:col-span-5">
           <MediaPlate
-            src="/images/google-maps/boutique-interior.jpg"
+            src={BOUTIQUE_IMAGES.boutiqueInterior}
             alt="Desi Dhaage boutique evening storefront in Talwandi, Kota, Rajasthan"
+            eager
             className="aspect-[4/5] w-full"
           />
         </div>

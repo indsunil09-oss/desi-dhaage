@@ -1,4 +1,5 @@
 import { ArrowDownRight, MessageCircle } from 'lucide-react';
+import { BOUTIQUE_IMAGES } from '../assets/boutique';
 import { BUSINESS_CONFIG } from '../config/business';
 import { MediaPlate } from './MediaPlate';
 
@@ -69,7 +70,7 @@ export function Hero() {
         {/* Right full-height real Desi Dhaage showroom photograph */}
         <div className="lg:col-span-5">
           <MediaPlate
-            src="/images/google-maps/hero-boutique.jpg"
+            src={BOUTIQUE_IMAGES.heroBoutique}
             alt="Desi Dhaage two-level handloom saree boutique interior in Talwandi, Kota"
             eager
             className="aspect-[4/5] w-full lg:h-full lg:min-h-[560px]"

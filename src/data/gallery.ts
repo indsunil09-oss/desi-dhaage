@@ -1,10 +1,10 @@
+import { BOUTIQUE_IMAGES } from '../assets/boutique';
 import type { GalleryPlate } from '../types';
 
 /**
  * Boutique Gallery — Desi Dhaage, Talwandi, Kota
- * Every photograph below is cropped and color-balanced directly from the
- * authentic Google Maps listing screenshots and saved locally inside
- * /public/images/google-maps/ for reliable GitHub & Netlify hosting.
+ * Every photograph below is statically bundled via Vite ES imports so all
+ * plates always load reliably on GitHub, Netlify, and public deployments.
  */
 export const GALLERY_PLATES: GalleryPlate[] = [
   {
@@ -15,7 +15,7 @@ export const GALLERY_PLATES: GalleryPlate[] = [
     subject: 'Interior',
     aspect: 'portrait',
     slotId: 'gallery-interior-wide',
-    imagePath: '/images/google-maps/gallery-interior-wide.jpg',
+    imagePath: BOUTIQUE_IMAGES.galleryInteriorWide,
     imageAlt: 'Bright showroom interior with folded ikat sarees and black steel racks at Desi Dhaage',
   },
   {
@@ -26,7 +26,7 @@ export const GALLERY_PLATES: GalleryPlate[] = [
     subject: 'Displays',
     aspect: 'landscape',
     slotId: 'gallery-racks',
-    imagePath: '/images/google-maps/gallery-racks.jpg',
+    imagePath: BOUTIQUE_IMAGES.galleryRacks,
     imageAlt: 'Colourful folded sarees and draped fabrics on shelving wall at Desi Dhaage',
   },
   {
@@ -37,7 +37,7 @@ export const GALLERY_PLATES: GalleryPlate[] = [
     subject: 'Exterior',
     aspect: 'portrait',
     slotId: 'gallery-exterior',
-    imagePath: '/images/google-maps/gallery-exterior.jpg',
+    imagePath: BOUTIQUE_IMAGES.galleryExterior,
     imageAlt: 'Daytime exterior storefront of Desi Dhaage in Talwandi, Kota',
   },
   {
@@ -48,7 +48,7 @@ export const GALLERY_PLATES: GalleryPlate[] = [
     subject: 'Collection',
     aspect: 'landscape',
     slotId: 'gallery-corner',
-    imagePath: '/images/google-maps/gallery-corner.jpg',
+    imagePath: BOUTIQUE_IMAGES.galleryCorner,
     imageAlt: 'Guests examining a grey silver-border handloom saree inside Desi Dhaage',
   },
   {
@@ -59,7 +59,7 @@ export const GALLERY_PLATES: GalleryPlate[] = [
     subject: 'Exterior',
     aspect: 'portrait',
     slotId: 'gallery-night',
-    imagePath: '/images/google-maps/gallery-night.jpg',
+    imagePath: BOUTIQUE_IMAGES.galleryNight,
     imageAlt: 'Illuminated Desi Dhaage evening storefront with mannequin display',
   },
   {
@@ -70,7 +70,7 @@ export const GALLERY_PLATES: GalleryPlate[] = [
     subject: 'Collection',
     aspect: 'landscape',
     slotId: 'gallery-community',
-    imagePath: '/images/google-maps/gallery-community.jpg',
+    imagePath: BOUTIQUE_IMAGES.galleryCommunity,
     imageAlt: 'Group of guests viewing handcrafted sarees inside Desi Dhaage',
   },
   {
@@ -81,7 +81,7 @@ export const GALLERY_PLATES: GalleryPlate[] = [
     subject: 'Displays',
     aspect: 'portrait',
     slotId: 'gallery-display-detail',
-    imagePath: '/images/google-maps/gallery-display-detail.jpg',
+    imagePath: BOUTIQUE_IMAGES.galleryDisplayDetail,
     imageAlt: 'Wooden display counter and hanging textiles inside Desi Dhaage',
   },
   {
@@ -92,7 +92,7 @@ export const GALLERY_PLATES: GalleryPlate[] = [
     subject: 'Interior',
     aspect: 'landscape',
     slotId: 'gallery-table',
-    imagePath: '/images/google-maps/gallery-table.jpg',
+    imagePath: BOUTIQUE_IMAGES.galleryTable,
     imageAlt: 'Visitors reviewing indigo ikat fabric at the wooden table in Desi Dhaage',
   },
 ];

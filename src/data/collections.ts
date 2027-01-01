@@ -1,9 +1,10 @@
+import { BOUTIQUE_IMAGES } from '../assets/boutique';
 import type { CollectionItem } from '../types';
 
 /**
  * Boutique Collections — Desi Dhaage
- * All photographs are stored locally in /public/images/google-maps/ so they
- * ship directly with your GitHub repository and Netlify deployment.
+ * All photographs are statically bundled via Vite ES imports so they always
+ * load reliably on GitHub, Netlify, and public deployments.
  */
 export const COLLECTIONS: CollectionItem[] = [
   {
@@ -14,7 +15,7 @@ export const COLLECTIONS: CollectionItem[] = [
     description:
       'Ikat and brocade handloom sarees with woven floral zari borders, photographed directly from the boutique collection.',
     slotId: 'collection-sarees',
-    imagePath: '/images/google-maps/collection-sarees.jpg',
+    imagePath: BOUTIQUE_IMAGES.sareeEmerald,
     imageAlt: 'Emerald green and magenta ikat handloom saree with zari floral border at Desi Dhaage',
     isEditableProposal: false,
   },
@@ -26,7 +27,7 @@ export const COLLECTIONS: CollectionItem[] = [
     description:
       'Rich crimson and festive handloom weaves detailed with traditional geometric temple zari borders.',
     slotId: 'collection-crimson',
-    imagePath: '/images/google-maps/collection-crimson.jpg',
+    imagePath: BOUTIQUE_IMAGES.sareeCrimson,
     imageAlt: 'Crimson red handloom saree with triangular zari border folded on marble at Desi Dhaage',
     isEditableProposal: false,
   },
@@ -38,7 +39,7 @@ export const COLLECTIONS: CollectionItem[] = [
     description:
       'Statement magenta and jewel-toned drapes featuring delicate woven figurative and geometric motifs.',
     slotId: 'collection-handwoven',
-    imagePath: '/images/google-maps/collection-handwoven.jpg',
+    imagePath: BOUTIQUE_IMAGES.sareeRanipink,
     imageAlt: 'Magenta handwoven motif saree draped over wooden display shelf at Desi Dhaage',
     isEditableProposal: false,
   },
@@ -50,7 +51,7 @@ export const COLLECTIONS: CollectionItem[] = [
     description:
       'Layered indigo, crimson, and terracotta block-printed fabrics accented with kantha-style stitch detailing.',
     slotId: 'collection-blockprint',
-    imagePath: '/images/google-maps/collection-blockprint.jpg',
+    imagePath: BOUTIQUE_IMAGES.fabricBlockprint,
     imageAlt: 'Flatlay of indigo, crimson and rust block-printed fabrics at Desi Dhaage',
     isEditableProposal: false,
   },
@@ -62,7 +63,7 @@ export const COLLECTIONS: CollectionItem[] = [
     description:
       'Curated indigo and earthy red artisan fabrics displayed across the showroom’s consultation tables.',
     slotId: 'collection-fabrics',
-    imagePath: '/images/google-maps/collection-fabrics.jpg',
+    imagePath: BOUTIQUE_IMAGES.fabricShowroom,
     imageAlt: 'Blue and terracotta artisan fabrics spread on showroom table at Desi Dhaage',
     isEditableProposal: false,
   },
@@ -74,7 +75,7 @@ export const COLLECTIONS: CollectionItem[] = [
     description:
       'Lightweight ikat, olive, grey, and rust-toned handloom sarees tailored for effortless daily elegance.',
     slotId: 'collection-ikat',
-    imagePath: '/images/google-maps/collection-ikat.jpg',
+    imagePath: BOUTIQUE_IMAGES.sareeIkat,
     imageAlt: 'Folded ikat and cotton sarees laid across wooden table inside Desi Dhaage showroom',
     isEditableProposal: false,
   },

@@ -1,11 +1,11 @@
+import { BOUTIQUE_IMAGES } from '../assets/boutique';
 import type { ProductItem } from '../types';
 
 /**
  * Featured Showcase Pieces — Desi Dhaage
  *
- * Uses the authentic local boutique photographs stored in /public/images/google-maps/.
- * Names and descriptions reflect the visible pieces; update pricing directly here
- * whenever fixed prices are confirmed by the boutique owner.
+ * Uses statically bundled high-resolution boutique photographs so every card
+ * always renders reliably on GitHub, Netlify, and public deployments.
  */
 export const PRODUCTS: ProductItem[] = [
   {
@@ -21,7 +21,7 @@ export const PRODUCTS: ProductItem[] = [
     priceLabel: 'Price on enquiry',
     isDemo: false,
     slotId: 'product-01',
-    imagePath: '/images/google-maps/product-01.jpg',
+    imagePath: BOUTIQUE_IMAGES.sareeEmerald,
     imageAlt: 'Emerald green and magenta ikat zari saree photographed at Desi Dhaage',
   },
   {
@@ -37,7 +37,7 @@ export const PRODUCTS: ProductItem[] = [
     priceLabel: 'Price on enquiry',
     isDemo: false,
     slotId: 'product-02',
-    imagePath: '/images/google-maps/product-02.jpg',
+    imagePath: BOUTIQUE_IMAGES.sareeCrimson,
     imageAlt: 'Crimson red temple zari border handloom saree photographed at Desi Dhaage',
   },
   {
@@ -53,7 +53,7 @@ export const PRODUCTS: ProductItem[] = [
     priceLabel: 'Price on enquiry',
     isDemo: false,
     slotId: 'product-03',
-    imagePath: '/images/google-maps/product-03.jpg',
+    imagePath: BOUTIQUE_IMAGES.sareeRanipink,
     imageAlt: 'Rani pink handwoven motif saree draped on wooden rack at Desi Dhaage',
   },
   {
@@ -69,7 +69,7 @@ export const PRODUCTS: ProductItem[] = [
     priceLabel: 'Price on enquiry',
     isDemo: false,
     slotId: 'product-04',
-    imagePath: '/images/google-maps/product-04.jpg',
+    imagePath: BOUTIQUE_IMAGES.fabricBlockprint,
     imageAlt: 'Indigo, rust and crimson block-printed fabric bundles at Desi Dhaage',
   },
   {
@@ -85,7 +85,7 @@ export const PRODUCTS: ProductItem[] = [
     priceLabel: 'Price on enquiry',
     isDemo: false,
     slotId: 'product-05',
-    imagePath: '/images/google-maps/product-05.jpg',
+    imagePath: BOUTIQUE_IMAGES.fabricShowroom,
     imageAlt: 'Terracotta and indigo artisan fabrics on showroom display table at Desi Dhaage',
   },
   {
@@ -101,7 +101,7 @@ export const PRODUCTS: ProductItem[] = [
     priceLabel: 'Price on enquiry',
     isDemo: false,
     slotId: 'product-06',
-    imagePath: '/images/google-maps/product-06.jpg',
+    imagePath: BOUTIQUE_IMAGES.sareeIkat,
     imageAlt: 'Olive, grey and rust ikat sarees displayed on wooden table inside Desi Dhaage',
   },
 ];
