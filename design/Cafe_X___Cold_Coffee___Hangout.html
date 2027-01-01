@@ -1,0 +1,724 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafe X — Cold Coffee, Study Spots &amp; Merch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="89189eeb6f501afb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#125118',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D6A2E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#AB3500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FC5A18',
+        'light-on-secondary-container': '#191D18',
+        'light-tertiary': '#772B48',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#944260',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF2',
+        'light-on-background': '#191D18',
+        'light-surface': '#F8FAF2',
+        'light-surface-dim': '#D8DBD3',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F5EC',
+        'light-surface-container': '#ECEFE6',
+        'light-surface-container-high': '#E6E9E1',
+        'light-surface-container-highest': '#E1E4DB',
+        'light-on-surface': '#191D18',
+        'light-surface-variant': '#DDE5D6',
+        'light-on-surface-variant': '#41493E',
+        'light-outline': '#717A6D',
+        'light-outline-variant': '#C0C9BB',
+        'light-inverse-surface': '#2E312C',
+        'light-inverse-on-surface': '#EFF2E9',
+        'light-inverse-primary': '#95D78E',
+        'dark-primary': '#95D78E',
+        'dark-on-primary': '#003909',
+        'dark-primary-container': '#2D6A2E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB59D',
+        'dark-on-secondary': '#5D1900',
+        'dark-secondary-container': '#FC5A18',
+        'dark-on-secondary-container': '#191D18',
+        'dark-tertiary': '#FFB0C8',
+        'dark-on-tertiary': '#5B1433',
+        'dark-tertiary-container': '#944260',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111410',
+        'dark-on-background': '#E1E4DB',
+        'dark-surface': '#111410',
+        'dark-surface-dim': '#111410',
+        'dark-surface-bright': '#363A34',
+        'dark-surface-container-lowest': '#0B0F0B',
+        'dark-surface-container-low': '#191D18',
+        'dark-surface-container': '#1D211B',
+        'dark-surface-container-high': '#272B26',
+        'dark-surface-container-highest': '#323630',
+        'dark-on-surface': '#E1E4DB',
+        'dark-surface-variant': '#41493E',
+        'dark-on-surface-variant': '#C0C9BB',
+        'dark-outline': '#8B9386',
+        'dark-outline-variant': '#41493E',
+        'dark-inverse-surface': '#E1E4DB',
+        'dark-inverse-on-surface': '#2E312C',
+        'dark-inverse-primary': '#2E6B2F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alfa Slab One"', 'sans-serif'],
+        'headline': ['"Alfa Slab One"', 'sans-serif'],
+        'title': ['"Overpass"', 'sans-serif'],
+        'body': ['"Overpass"', 'sans-serif'],
+        'label': ['"Overpass"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .brutal-shadow { box-shadow: 4px 4px 0 0 #191D18; }
+    .brutal-shadow-sm { box-shadow: 2px 2px 0 0 #191D18; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b-2 border-light-on-surface">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="#" class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary border-2 border-light-on-surface font-headline text-title-lg" data-design-text-token="title-lg">X</span>
+            <span class="font-headline text-headline-md text-light-on-surface tracking-tight" data-design-text-token="headline-md">CAFE X</span>
+          </a>
+          <span class="hidden sm:inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container border-2 border-light-on-surface">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">bolt</span>
+            <span class="font-mono text-mono-sm uppercase tabular-nums" data-design-text-token="mono-sm">OPEN TIL 12AM</span>
+          </span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#menu" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Cold Menu</a>
+          <a href="#spots" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Study Spots</a>
+          <a href="#merch" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Merch Drop</a>
+          <a href="#visit" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Find Us</a>
+        </nav>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button id="open-bag-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-light-on-surface text-light-surface border-2 border-light-on-surface brutal-shadow-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">Bag (<span id="bag-count">1</span>)</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="max-w-7xl mx-auto px-page-margin py-gutter-xl lg:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface">
+              <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">ac_unit</span>
+              <span class="font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">100% COLD-EXTRACTED BAR</span>
+            </span>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Ice cold, zero chill.
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Small-batch Kyoto cold drip, shaken oat espressos, and late-night study tables with fast Wi-Fi. Order ahead for 4-minute counter pickup or lock a booth with your crew.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-primary -->
+              <a href="#menu" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-surface brutal-shadow transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:translate-y-0.5">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Order Pickup</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#spots" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-secondary-container text-light-on-secondary-container border-2 border-light-on-surface brutal-shadow transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:translate-y-0.5">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Lock a Spot</span>
+              </a>
+            </div>
+
+            <!-- Quick Stats Strip -->
+            <div class="w-full grid grid-cols-3 gap-gutter-md pt-gutter-md border-t-2 border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">4 MIN</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Counter pickup</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">1 GBPS</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Study Wi-Fi + outlets</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">08:00–00:00</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Open daily</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Featured Drop Card -->
+          <div class="lg:col-span-5">
+            <article class="flex flex-col gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-lowest border-2 border-light-on-surface brutal-shadow">
+              <div class="relative rounded-sm overflow-hidden border-2 border-light-on-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2wmnOI-tnJ9xvOi2nq7rvJK9mRDx7viMrnH4LFPzjBzW1zlWZSOVKSnwre5CBLbtdpIeHscRamgizWIm0QI0QA0_c_eUZtC5XXLNgos3r_qKIG8aC4Jsvhv2a9qaxZvPiEdgBqjM3vYTtr-W5tRQ95iSNPo9Gme9I9c1GmJKlAjHIEUP66Lg5Dq-ko7Tdk9nBpgwTYQ3bfD7O8ONLKPCH3QiREmvCtjBIChb9RYBhsh4TsyQQP6KKhw" alt="Condensation-covered cold brew coffees and iced matcha latte over chunky ice" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="a31c2059187654ec===../../images/hero_cold_coffee.jpg">
+                <span class="absolute top-3 left-3 inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container border-2 border-light-on-surface">
+                  <span class="font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">BATCH 042 POURING</span>
+                </span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md px-gutter-xs pb-gutter-xs">
+                <div>
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Cold Flight Trio</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kyoto Drip + Matcha + Yuzu Tonic</p>
+                </div>
+                <button type="button" data-add-item="Cold Flight Trio" data-add-price="14.50" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-surface transition-transform duration-state-change hover:-translate-y-0.5">
+                  <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+$14.50</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cold Coffee Menu & Order Ahead -->
+      <section id="menu" class="bg-light-surface-container-low border-y-2 border-light-on-surface py-section">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                Cold Drops &amp; Order Ahead
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                Tap a drink to add it to your pickup bag. Ready on the shelf in four minutes flat.
+              </p>
+            </div>
+
+            <!-- Category Filter Chips -->
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter cold drinks">
+              <button type="button" data-filter="all" aria-pressed="true" class="menu-filter-chip inline-flex items-center px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-surface transition-colors duration-state-change">
+                <span class="font-label text-label-md" data-design-text-token="label-md">All Drops</span>
+              </button>
+              <button type="button" data-filter="cold-brew" aria-pressed="false" class="menu-filter-chip inline-flex items-center px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Cold Brew</span>
+              </button>
+              <button type="button" data-filter="iced-latte" aria-pressed="false" class="menu-filter-chip inline-flex items-center px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Iced Lattes</span>
+              </button>
+              <button type="button" data-filter="tonic" aria-pressed="false" class="menu-filter-chip inline-flex items-center px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Tonics</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4-Up Menu Grid -->
+          <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Card 1 -->
+            <article data-category="cold-brew" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex flex-col justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-lowest border-2 border-light-on-surface brutal-shadow h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-full aspect-square rounded-sm overflow-hidden border-2 border-light-on-surface bg-light-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnKIc1FMR6ivyXq4tk5tRm6VKdIK9VSkDAssfeVaYjF5AFDCSUPjdhcZd7hoKb7WlxVYY3WnhsQPkEfYw6g81lPG0WirnXCf05X_hILB6d7dHa4FlwAAko92x-854xTX4O0X9EmR_accjGuzSluX7DfyQyq_tl23GKlMSuS1bKBIJwo-mWk_eKoYzDiiokOSHDBZs8jyv41tOKX3muzXiJQv80zIEceBLYtAPfb7yJ_4JfKZmf_aaSig" alt="Kyoto Cold Drip over hand-cut ice" class="w-full h-full object-cover" data-stitch-original-src="ee913ad777076588===../../images/drink_kyoto_drip.jpg">
+                </div>
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Kyoto Cold Drip</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">16-hr slow tower brew</p>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">$5.50</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Dark cacao notes over a single crystal ice block. Zero bitterness.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t-2 border-light-outline-variant">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 MIN PICKUP</span>
+                <button type="button" data-add-item="Kyoto Cold Drip" data-add-price="5.50" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-surface transition-transform duration-state-change hover:-translate-y-0.5">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Add to Bag</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 2 -->
+            <article data-category="iced-latte" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex flex-col justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-lowest border-2 border-light-on-surface brutal-shadow h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-full aspect-square rounded-sm overflow-hidden border-2 border-light-on-surface bg-light-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVcRq8sc_d2ORc-6S96hCp7_pvePfRcrUp1uUgo9CqcwKq5AilmJnv1cqNObWC9M9lf-P0PIM1c6rrh65QH9WFZthGx2abydZZBfDs4QOuDImoPyy8ID1-ME91--siKH6_Zw6hCMYbVxZelPV6k-Ikb_BisRlTmPd6lAkR7DdeElBhTLfv5wLI7PokrPJY_MnFIu7Jvoe2DihskJmKZ0BXkg6tWQJVWjVXft-UnnZ759q9DyZB1eQ5fUwQXPa4" alt="Brown Sugar Oat Shaken Espresso" class="w-full h-full object-cover" data-stitch-original-src="28a768de856210f7===../../images/drink_brown_sugar_oat.jpg">
+                </div>
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Brown Sugar Oat Shaken</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Double ristretto + oat</p>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">$6.25</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Shaken hard with muscovado syrup, cinnamon dust, and chilled oat milk.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t-2 border-light-outline-variant">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 MIN PICKUP</span>
+                <button type="button" data-add-item="Brown Sugar Oat Shaken" data-add-price="6.25" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-surface transition-transform duration-state-change hover:-translate-y-0.5">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Add to Bag</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 3 -->
+            <article data-category="cold-brew" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex flex-col justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-lowest border-2 border-light-on-surface brutal-shadow h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-full aspect-square rounded-sm overflow-hidden border-2 border-light-on-surface bg-light-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgPMr6JoUNO8NFLS04E6p1LURne12N4MlmNDnspccoPp9K153wMnipQq7cWLeMF33wymqUZEr9O4iEHRoegVlnx3CN1o6zSZM9W8372SIDE7VuZuy1zxEmi3lgtT1_CkhI_C50myc4rCcqa7RvSEVGhfUd0L4tlYxCuaYl2ueNq4moAVzQ2FIV5JHwx6QS-5tB8YI7M7RTapY7bLRYxLJXjV09o53tpX5d2L_RADgR9V6JSMpihEqeST91qFQ" alt="Dirty Horchata Nitro Cold Brew" class="w-full h-full object-cover" data-stitch-original-src="46511ef402589814===../../images/drink_dirty_horchata.jpg">
+                </div>
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Dirty Horchata Nitro</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Velvet nitro + rice milk</p>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">$6.50</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Nitrogen-infused cold brew poured over house spiced rice-almond horchata.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t-2 border-light-outline-variant">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3 MIN PICKUP</span>
+                <button type="button" data-add-item="Dirty Horchata Nitro" data-add-price="6.50" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-surface transition-transform duration-state-change hover:-translate-y-0.5">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Add to Bag</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 4 -->
+            <article data-category="tonic" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex flex-col justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-lowest border-2 border-light-on-surface brutal-shadow h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-full aspect-square rounded-sm overflow-hidden border-2 border-light-on-surface bg-light-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBr-nSh6DX_QXTYiFQLWp70CV1_jkzf_69cF5kvb1L70iM48yfB3cQLT-gKiOuhSYrmDJ1dczOFQr-CXZ1Yk_iPbMmx-U9eaeDIX8w1owGs5q9Du-sCgh_1hRIxlFNP01WClxKUiwUcolqZct_srf6GqzoB3GmMDPhvrfqGsYxjkWScUThgUGKRnYvPjKsJVI9uu99xYMum2RID3rf2TvdvC0g4RSv4_67MUvuQyqxCyPN4hqE6M8hcrxgbcw" alt="Sparkling Yuzu Espresso Tonic" class="w-full h-full object-cover" data-stitch-original-src="23ef9bdbce0695ed===../../images/drink_yuzu_espresso.jpg">
+                </div>
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Yuzu Espresso Tonic</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Bright citrus + fizz</p>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">$6.00</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Washed Ethiopian espresso floated over sparkling Japanese yuzu tonic.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t-2 border-light-outline-variant">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 MIN PICKUP</span>
+                <button type="button" data-add-item="Yuzu Espresso Tonic" data-add-price="6.00" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-surface transition-transform duration-state-change hover:-translate-y-0.5">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Add to Bag</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Study Spot & Table Reservation -->
+      <section id="spots" class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+          <div class="lg:col-span-6 flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-md bg-light-surface-container-lowest border-2 border-light-on-surface brutal-shadow">
+            <div class="relative rounded-sm overflow-hidden border-2 border-light-on-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBjJTsahukGG6g4IOmInTiHR9ZZTChDiMfQd7IJcop_3JPdwbYijnWtPqsVMHdYaki9cufXbhPJndwau98IN4Et8sEbflB96gC-ivsSYCx_2R60RzFtx1972AzqEumZxpzKRM6sBwH6bqw04bTpKzrOge9GXP_rOiR9fwJtAUfTgqmYlHKposJOksYEFWVun1iVeRbl8ypg8w_2I2XXBPZnOVFYoP7eTCYLBliWWuMDmEFmmCmGrXw" alt="Sunlit Cafe X study tables with iced coffees and laptops" class="w-full aspect-video object-cover" data-stitch-original-src="da64c81729f970cd===../../images/cafe_study_vibe.jpg">
+              <span class="absolute bottom-3 left-3 inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-surface">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">wifi</span>
+                <span class="font-mono text-mono-sm uppercase tabular-nums" data-design-text-token="mono-sm">6 SEATS OPEN NOW</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                Grab a seat or grab &amp; go.
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Every booth has dual USB-C outlets, 1Gbps fiber Wi-Fi, and lo-fi vinyl sets after 8 PM. No awkward outlet hunting.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-md bg-light-surface-container-low border-2 border-light-on-surface brutal-shadow">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Reserve a Study Spot</h3>
+                <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">2-HR HOLD · FREE</span>
+              </div>
+
+              <!-- Zone Selector -->
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface-variant uppercase" data-design-text-token="label-md">1. Pick your zone</span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm" role="group" aria-label="Seating zone">
+                  <button type="button" data-zone="Quiet Booths" aria-pressed="true" class="spot-zone-btn p-gutter-md rounded-md bg-light-primary text-light-on-primary border-2 border-light-on-surface text-left transition-colors duration-state-change">
+                    <span class="block font-title text-title-md" data-design-text-token="title-md">Quiet Booths</span>
+                    <span class="block font-mono text-mono-sm opacity-90" data-design-text-token="mono-sm">2 open</span>
+                  </button>
+                  <button type="button" data-zone="Window Bar" aria-pressed="false" class="spot-zone-btn p-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface text-left transition-colors duration-state-change hover:bg-light-surface-container">
+                    <span class="block font-title text-title-md" data-design-text-token="title-md">Window Bar</span>
+                    <span class="block font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">4 open</span>
+                  </button>
+                  <button type="button" data-zone="Crew Table" aria-pressed="false" class="spot-zone-btn p-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface text-left transition-colors duration-state-change hover:bg-light-surface-container">
+                    <span class="block font-title text-title-md" data-design-text-token="title-md">Crew Table</span>
+                    <span class="block font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">1 open</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Time Slot Selector -->
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface-variant uppercase" data-design-text-token="label-md">2. Pick arrival time</span>
+                <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Time slot">
+                  <button type="button" data-slot="Now · 2:00 PM" aria-pressed="true" class="spot-slot-btn px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-surface font-mono text-mono-sm tabular-nums">Now · 2:00 PM</button>
+                  <button type="button" data-slot="4:30 PM" aria-pressed="false" class="spot-slot-btn px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface font-mono text-mono-sm tabular-nums hover:bg-light-surface-container">4:30 PM</button>
+                  <button type="button" data-slot="7:00 PM" aria-pressed="false" class="spot-slot-btn px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface font-mono text-mono-sm tabular-nums hover:bg-light-surface-container">7:00 PM</button>
+                  <button type="button" data-slot="9:30 PM" aria-pressed="false" class="spot-slot-btn px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface font-mono text-mono-sm tabular-nums hover:bg-light-surface-container">9:30 PM</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t-2 border-light-outline-variant">
+              <button id="lock-spot-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-secondary-container text-light-on-secondary-container border-2 border-light-on-surface brutal-shadow transition-transform duration-state-change hover:-translate-y-0.5 active:translate-y-0.5">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_seat</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Lock Spot: Quiet Booths · Now</span>
+              </button>
+              <p id="spot-confirmation" hidden class="font-mono text-mono-sm text-light-primary text-center tabular-nums" data-design-text-token="mono-sm">
+                Spot locked! Show code #CX-409 at the bar within 15 mins.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Beans & Merch Drop -->
+      <section id="merch" class="bg-light-surface-container-low border-t-2 border-light-on-surface py-section">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5">
+            <div class="p-gutter-md rounded-md bg-light-surface-container-lowest border-2 border-light-on-surface brutal-shadow">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuXRGdwG5R0OMgChq24AazSubIaAHEHJEgnzLvjcZWh85tANjmemR4pn4dvVmk59KTEYgQh3b4J1e4blFQI1-r6OS_ahimDCwgXB6Th2_k0tzzIIG4TdZCzLmFHrcgycajJNBxKCdR4PsOefAJQG_7s6NPYuidW3A_oZNGaWgcekNG8BzzPOFOyfBgHewYmZuLGw2ycay1zJrI8So7qoExdNnAdN2rLBghb-UHuS6LeopmLrA5FMaLKQ" alt="Cafe X heavyweight canvas tote bag, matte green whole-bean cold brew bag, and enamel pin" class="w-full aspect-[4/3] object-cover rounded-sm border-2 border-light-on-surface" data-stitch-original-src="841e51a67c96b2f5===../../images/merch_tote_beans.jpg">
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">LIMITED DROP 04</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                Take the cold bar home.
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                Single-origin beans roasted specifically for 16-hour cold extraction, plus heavyweight canvas gear.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Merch Row 1 -->
+              <div class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-lowest border-2 border-light-on-surface">
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Batch 042 Cold Brew Beans (340g)</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ethiopia + Colombia · Cacao, bergamot</p>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$19.50</span>
+                  <button type="button" data-add-item="Batch 042 Cold Brew Beans" data-add-price="19.50" class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-surface font-label text-label-md">Cop</button>
+                </div>
+              </div>
+
+              <!-- Merch Row 2 -->
+              <div class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-lowest border-2 border-light-on-surface">
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cafe X Heavyweight Tote</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">16oz natural canvas · Fits 16&#34; laptop</p>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$28.00</span>
+                  <button type="button" data-add-item="Cafe X Heavyweight Tote" data-add-price="28.00" class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-surface font-label text-label-md">Cop</button>
+                </div>
+              </div>
+
+              <!-- Merch Row 3 -->
+              <div class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-lowest border-2 border-light-on-surface">
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ice Cold Enamel Pin</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Hard enamel · Matte black backing</p>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$10.00</span>
+                  <button type="button" data-add-item="Ice Cold Enamel Pin" data-add-price="10.00" class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-surface font-label text-label-md">Cop</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Location & Hours Footer -->
+    <footer id="visit" class="bg-light-on-surface text-light-surface border-t-2 border-light-on-surface py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-headline text-headline-md text-light-surface" data-design-text-token="headline-md">CAFE X</span>
+          <p class="font-body text-body-sm text-light-outline-variant max-w-prose" data-design-text-token="body-sm">
+            Cold-extracted coffee, late-night study booths, and small-batch drops.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-secondary-container uppercase" data-design-text-token="mono-sm">LOCATION &amp; HOURS</span>
+          <p class="font-body text-body-md text-light-surface" data-design-text-token="body-md">412 Mercer St, Lower East</p>
+          <p class="font-mono text-mono-sm text-light-outline-variant tabular-nums" data-design-text-token="mono-sm">Mon–Sun · 08:00 AM – 12:00 AM</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-secondary-container uppercase" data-design-text-token="mono-sm">VIBE CHECK</span>
+          <p class="font-mono text-mono-sm text-light-surface" data-design-text-token="mono-sm">Wi-Fi: CafeX_Fiber / pass: icecold24</p>
+          <p class="font-mono text-mono-sm text-light-outline-variant" data-design-text-token="mono-sm">IG &amp; TikTok: @cafex.cold</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Pickup Bag Drawer -->
+    <div id="bag-drawer" hidden class="fixed inset-0 z-50 flex justify-end bg-light-on-surface/40">
+      <div class="w-full max-w-md bg-light-surface text-light-on-surface border-l-2 border-light-on-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg min-h-screen">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b-2 border-light-on-surface">
+            <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Pickup Bag</h2>
+            <button id="close-bag-btn" type="button" aria-label="Close bag" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border-2 border-light-on-surface hover:bg-light-secondary-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <ul id="bag-items" class="flex flex-col gap-gutter-sm"></ul>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md pt-gutter-md border-t-2 border-light-on-surface">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md" data-design-text-token="title-md">Total (4 min pickup)</span>
+            <span id="bag-total" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">$5.50</span>
+          </div>
+          <button id="checkout-btn" type="button" class="w-full py-3 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-surface brutal-shadow font-label text-label-lg">
+            Place Pickup Order
+          </button>
+          <p id="checkout-msg" hidden class="font-mono text-mono-sm text-light-primary text-center tabular-nums" data-design-text-token="mono-sm">
+            Order #X-842 sent to the cold bar! Ready in 4 mins.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const bag = [{ name: 'Kyoto Cold Drip', price: 5.50, qty: 1 }];
+      const bagCountEl = document.getElementById('bag-count');
+      const bagItemsEl = document.getElementById('bag-items');
+      const bagTotalEl = document.getElementById('bag-total');
+      const bagDrawer = document.getElementById('bag-drawer');
+      const checkoutMsg = document.getElementById('checkout-msg');
+
+      function renderBag() {
+        const count = bag.reduce((sum, item) => sum + item.qty, 0);
+        const total = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+        bagCountEl.textContent = String(count);
+        bagTotalEl.textContent = '$' + total.toFixed(2);
+        bagItemsEl.innerHTML = bag.length
+          ? bag.map((item, idx) => `
+              <li class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-lowest border-2 border-light-on-surface">
+                <div>
+                  <span class="block font-title text-title-md">${item.name}</span>
+                  <span class="block font-mono text-mono-sm text-light-on-surface-variant tabular-nums">$${item.price.toFixed(2)} × ${item.qty}</span>
+                </div>
+                <button type="button" data-remove-idx="${idx}" aria-label="Remove ${item.name}" class="px-3 py-1 rounded-full border-2 border-light-on-surface font-mono text-mono-sm hover:bg-light-secondary-container">Remove</button>
+              </li>
+            `).join('')
+          : '<li class="font-body text-body-md text-light-on-surface-variant">Your bag is empty. Add a cold brew!</li>';
+      }
+
+      document.querySelectorAll('[data-add-item]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const name = btn.getAttribute('data-add-item');
+          const price = parseFloat(btn.getAttribute('data-add-price'));
+          const existing = bag.find((i) => i.name === name);
+          if (existing) existing.qty += 1;
+          else bag.push({ name, price, qty: 1 });
+          checkoutMsg.hidden = true;
+          renderBag();
+          bagDrawer.hidden = false;
+        });
+      });
+
+      bagItemsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove-idx]');
+        if (!btn) return;
+        bag.splice(parseInt(btn.getAttribute('data-remove-idx'), 10), 1);
+        renderBag();
+      });
+
+      document.getElementById('open-bag-btn').addEventListener('click', () => {
+        renderBag();
+        bagDrawer.hidden = false;
+      });
+      document.getElementById('close-bag-btn').addEventListener('click', () => {
+        bagDrawer.hidden = true;
+      });
+      document.getElementById('checkout-btn').addEventListener('click', () => {
+        if (bag.length > 0) checkoutMsg.hidden = false;
+      });
+
+      // Category filtering
+      const filterChips = document.querySelectorAll('.menu-filter-chip');
+      const menuCards = document.querySelectorAll('.menu-card');
+      filterChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const filter = chip.getAttribute('data-filter');
+          filterChips.forEach((c) => {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.classList.toggle('bg-light-primary', active);
+            c.classList.toggle('text-light-on-primary', active);
+            c.classList.toggle('bg-light-surface-container-lowest', !active);
+            c.classList.toggle('text-light-on-surface', !active);
+          });
+          menuCards.forEach((card) => {
+            const match = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.hidden = !match;
+          });
+        });
+      });
+
+      // Study spot booking
+      let selectedZone = 'Quiet Booths';
+      let selectedSlot = 'Now · 2:00 PM';
+      const lockBtn = document.getElementById('lock-spot-btn');
+      const spotConf = document.getElementById('spot-confirmation');
+
+      function updateLockLabel() {
+        lockBtn.querySelector('span[data-design-text-token]').textContent =
+          `Lock Spot: ${selectedZone} · ${selectedSlot}`;
+        spotConf.hidden = true;
+      }
+
+      document.querySelectorAll('.spot-zone-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedZone = btn.getAttribute('data-zone');
+          document.querySelectorAll('.spot-zone-btn').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('bg-light-surface-container-lowest', !active);
+            b.classList.toggle('text-light-on-surface', !active);
+          });
+          updateLockLabel();
+        });
+      });
+
+      document.querySelectorAll('.spot-slot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedSlot = btn.getAttribute('data-slot');
+          document.querySelectorAll('.spot-slot-btn').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('bg-light-surface-container-lowest', !active);
+            b.classList.toggle('text-light-on-surface', !active);
+          });
+          updateLockLabel();
+        });
+      });
+
+      lockBtn.addEventListener('click', () => {
+        spotConf.hidden = false;
+      });
+
+      renderBag();
+    })();
+  </script>
+
+
+</body></html>

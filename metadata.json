@@ -1,0 +1,6 @@
+{
+  "name": "Desi Dhaage — Contemporary Indian Boutique, Kota",
+  "description": "Official boutique showcase website for Desi Dhaage, a contemporary Indian womenswear boutique in Talwandi, Kota, Rajasthan. Explore curated collections, gallery plates, store timings, directions, and WhatsApp enquiries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
