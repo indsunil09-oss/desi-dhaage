@@ -94,6 +94,7 @@ export function Lightbox({
           src={activePlate.imagePath}
           alt={activePlate.imageAlt}
           dark
+          eager
           objectPosition={
             activePlate.slotId === 'gallery-corner' ||
             activePlate.slotId === 'gallery-community' ||
@@ -104,7 +105,7 @@ export function Lightbox({
           className={
             activePlate.aspect === 'landscape'
               ? 'aspect-[4/3] w-full max-w-3xl max-h-[68vh]'
-              : 'aspect-[3/4] h-full max-h-[68vh] w-full max-w-md'
+              : 'aspect-[3/4] w-full max-w-[min(28rem,51vh)]'
           }
         />
 

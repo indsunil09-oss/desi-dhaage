@@ -19,11 +19,9 @@ export function MediaPlate({
   objectPosition = 'center',
   onClick,
 }: MediaPlateProps) {
-  const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    setLoaded(false);
     setFailed(false);
   }, [src]);
 
@@ -49,24 +47,19 @@ export function MediaPlate({
       }
       aria-label={onClick ? `Inspect ${alt}` : undefined}
     >
-      {!failed && (
+      {!failed ? (
         <img
-          key={src}
           src={src}
           alt={alt}
           loading={eager ? 'eager' : 'lazy'}
           decoding={eager ? 'sync' : 'async'}
-          onLoad={() => setLoaded(true)}
+          fetchPriority={eager ? 'high' : 'auto'}
           onError={() => setFailed(true)}
-          className={`absolute inset-0 h-full w-full object-cover ${
+          className={`absolute inset-0 h-full w-full object-cover opacity-100 ${
             objectPosition === 'top' ? 'object-top' : 'object-center'
-          } transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] ${
-            loaded ? 'opacity-100' : 'opacity-0'
-          }`}
+          } transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]`}
         />
-      )}
-
-      {failed && (
+      ) : (
         <div
           className={`flex h-full w-full items-center justify-center p-6 text-center text-xs ${
             dark ? 'text-[#D8C9B8]' : 'text-[#62554D]'
